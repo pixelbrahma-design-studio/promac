@@ -21,7 +21,8 @@ HTML WIREFRAMES (open in Chrome; styles.css must sit alongside)
                                    office locations + Google Map
 
   styles.css                       Shared wireframe stylesheet
-  promac-homepage-reference.html   Approved homepage prototype (reference, self-contained)
+  index.html                       Homepage — approved prototype, self-contained (serves
+                                   the site root on GitHub Pages)
 
 PDF EXPORTS (A4 landscape, headless Chromium)
   /pdf/promac-<page>-wireframe.pdf — one per page
