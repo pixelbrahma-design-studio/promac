@@ -54,7 +54,7 @@ section{position:relative;}
 /* Header / nav */
 header{border-bottom:1px solid var(--line);}
 nav{position:relative;display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:20px;}
-.logo{font-family:var(--disp);font-weight:700;font-size:20px;}
+.logo{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--black);text-decoration:none;display:inline-block;}
 .logo small{display:block;font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.2em;color:var(--gray-500);margin-top:4px;}
 .nav-links{display:flex;gap:30px;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;}
 .nav-links a{color:var(--gray-700);text-decoration:none;transition:color .15s;}

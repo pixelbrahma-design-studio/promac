@@ -52,7 +52,7 @@
 
   header{border-bottom:1px solid var(--line);}
   nav{position:relative;display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:20px;}
-  .logo{font-family:var(--disp);font-weight:700;font-size:20px;}
+  .logo{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--black);text-decoration:none;display:inline-block;}
   .logo small{display:block;font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.2em;color:var(--gray-500);margin-top:4px;}
   .nav-links{display:flex;gap:30px;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;}
   .nav-links a{color:var(--gray-700);text-decoration:none;transition:color .15s;}
@@ -197,7 +197,7 @@
   @media(max-width:800px){.cta-paths{grid-template-columns:1fr;}}
 
   footer{background:var(--ink);color:var(--gray-300);padding:64px 0 26px;border-top:1px solid var(--line-dark);}
-  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px;}
   @media(max-width:900px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
   @media(max-width:560px){.foot-grid{grid-template-columns:minmax(0,1fr);}}
   .foot-logo{color:var(--white);font-family:var(--disp);font-size:21px;margin-bottom:12px;}
@@ -213,16 +213,16 @@
 <header>
   <div class="wrap">
     <nav>
-      <div class="logo">PROMAC<small>ENGINEERING INDUSTRIES LTD.</small></div>
+      <a href="index.html" class="logo">PROMAC<small>ENGINEERING INDUSTRIES LTD.</small></a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
       <ul class="nav-links">
-        <li><a href="#">Disciplines</a></li>
-        <li><a href="#">Solutions</a></li>
-        <li><a href="#">Sectors</a></li>
-        <li><a href="#">Projects</a></li>
-        <li><a href="#">Contact</a></li>
+        <li><a href="about-us.html">About Us</a></li>
+        <li><a href="capabilities.html">Capabilities</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
       </ul>
-      <a href="#" class="btn">Start a Project</a>
+      <a href="contact-us.html" class="btn">Start a Project</a>
       <label for="nav-toggle" class="nav-toggle-btn" aria-label="Toggle navigation menu"><span></span><span></span><span></span></label>
     </nav>
   </div>
@@ -522,9 +522,10 @@
   <div class="wrap">
     <div class="foot-grid">
       <div><div class="foot-logo">PROMAC</div><p>Engineering Industries Limited — turnkey EPC solutions for cement, power and heavy industry since 1972.</p></div>
-      <div class="foot-col"><h5>Company</h5><a href="#">About Us</a><a href="#">Capabilities</a><a href="#">Projects</a><a href="#">Careers</a></div>
+      <div class="foot-col"><h5>Company</h5><a href="about-us.html">About Us</a><a href="capabilities.html">Capabilities</a><a href="solutions.html">Solutions</a><a href="projects.html">Projects</a><a href="careers.html">Careers</a></div>
       <div class="foot-col"><h5>Disciplines</h5><a href="#">Cement Plants</a><a href="#">EPC Projects</a><a href="#">Mineral Processing</a><a href="#">Material Handling</a></div>
-      <div class="foot-col"><h5>Connect</h5><a href="#">Contact Us</a><a href="#">LinkedIn</a></div>
+      <div class="foot-col"><h5>Governance</h5><a href="responsibility-governance.html">Responsibility &amp; Governance</a><a href="#">QHSE</a><a href="about-us.html">Board of Directors</a><a href="#">Statutory Compliances</a></div>
+      <div class="foot-col"><h5>Connect</h5><a href="contact-us.html">Contact Us</a><a href="#">LinkedIn</a></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Promac Engineering Industries Limited — All Rights Reserved</span><span>Privacy · Terms of Use</span></div>
   </div>
