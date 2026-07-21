@@ -271,6 +271,8 @@
       '#wf-toolbar #wf-reset-btn{background:#fff;color:#555;}' +
       '#wf-toolbar .wf-status{font-size:10.5px;color:#888;white-space:nowrap;}' +
       '#wf-toolbar .wf-divider{width:1px;height:22px;background:#ddd;display:block;}' +
+      '#wf-toolbar #wf-lock-btn{background:none;border:none;color:#999;font-size:15px;padding:4px;line-height:1;}' +
+      '#wf-toolbar #wf-lock-btn:hover{color:#111;}' +
       '.wf-editable{outline:1px dashed transparent;cursor:text;transition:outline-color .1s;}' +
       '.wf-editable:hover{outline-color:#999;}' +
       '.wf-editable:focus{outline:1px solid #111;background:rgba(255,235,150,.25);}' +
@@ -300,7 +302,9 @@
       '<button type="button" id="wf-reset-btn">Reset</button>' +
       '</div>' +
       '<span class="wf-divider"></span>' +
-      '<span class="wf-status" id="wf-status">Loading…</span>';
+      '<span class="wf-status" id="wf-status">Loading…</span>' +
+      '<span class="wf-divider"></span>' +
+      '<button type="button" id="wf-lock-btn" title="Lock this site (require the password again)">🔒</button>';
     document.body.appendChild(toolbarEl);
 
     toggleInput = toolbarEl.querySelector('#wf-edit-toggle');
@@ -308,6 +312,7 @@
     resetBtn = toolbarEl.querySelector('#wf-reset-btn');
     statusEl = toolbarEl.querySelector('#wf-status');
     var editLabel = toolbarEl.querySelector('#wf-edit-label');
+    var lockBtn = toolbarEl.querySelector('#wf-lock-btn');
 
     toggleInput.addEventListener('change', function () {
       if (toggleInput.checked) {
@@ -321,6 +326,11 @@
 
     saveBtn.addEventListener('click', doSave);
     resetBtn.addEventListener('click', doReset);
+    lockBtn.addEventListener('click', function () {
+      if (!confirm('Lock this site? You\'ll need the password again to view it in this browser.')) return;
+      localStorage.removeItem('wf-promac-auth');
+      location.reload();
+    });
   }
 
   function updateStatus(synced) {
