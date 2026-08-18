@@ -59,9 +59,12 @@
   var FIREBASE_SDK_VERSION = '10.13.0';
 
   var pageId = (location.pathname.split('/').filter(Boolean).pop() || 'index').replace(/[^a-z0-9\-_.]/gi, '_');
-  var storageKey = 'wf_content::' + pageId;
+  // v2 = stable content/structure-derived element ids (see assignIds). The version is part
+  // of the key so caches written by the old positional-id scheme are ignored rather than
+  // re-applied to the wrong elements.
+  var storageKey = 'wf_content::v2::' + pageId;
   // Firebase Realtime Database path segments can't contain ".", "#", "$", "[", "]".
-  var dbPath = 'wf_pages/' + pageId.replace(/[.#$\[\]]/g, '_');
+  var dbPath = 'wf_pages_v2/' + pageId.replace(/[.#$\[\]]/g, '_');
 
   var EDITABLE_SELECTOR = 'h1,h2,h3,h4,h5,h6,p,li,a,button,span,blockquote,label,td,th,small,b,div';
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, svg: 1, path: 1, IMG: 1, INPUT: 1, TEXTAREA: 1, BR: 1, HR: 1, IFRAME: 1 };
@@ -80,13 +83,46 @@
     return el.textContent.trim().length > 0;
   }
 
+  // Ids must stay stable when the page is restructured. A plain running index ("e0, e1, e2…")
+  // is not: inserting one nav link shifts every id after it by one, so previously saved text
+  // gets re-applied to the wrong elements on the next load. Instead each id is derived from
+  // the element's own text plus its ancestor tag chain, so it only changes when that specific
+  // element genuinely changes — and when it does, the stale entry is simply orphaned (harmless)
+  // rather than landing on its neighbour.
+  function hashString(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+
+  function stableId(el, seen) {
+    var chain = [];
+    for (var n = el; n && n.tagName && n.tagName !== 'BODY'; n = n.parentElement) {
+      chain.push(n.tagName.toLowerCase());
+    }
+    var basis = chain.reverse().join('>') + '|' + el.textContent.trim().slice(0, 120);
+    var key = 'w' + hashString(basis);
+    // Identical text in an identical structural position (repeated placeholder cards, etc.)
+    // would collide, so disambiguate by order of appearance among that exact basis.
+    seen[key] = (seen[key] || 0) + 1;
+    return seen[key] > 1 ? key + '_' + seen[key] : key;
+  }
+
   function assignIds() {
     var candidates = Array.prototype.filter.call(
       document.querySelectorAll(EDITABLE_SELECTOR),
       isLeafTextEl
     );
-    candidates.forEach(function (el, i) {
-      if (!el.hasAttribute('data-wfid')) el.setAttribute('data-wfid', 'e' + i);
+    var seen = {};
+    candidates.forEach(function (el) {
+      // Recomputing over an element already carrying an id would hash its edited text and
+      // produce a different key, so keep the first id assigned in this page lifetime.
+      if (el.hasAttribute('data-wfid')) {
+        var existing = el.getAttribute('data-wfid');
+        seen[existing.split('_')[0]] = (seen[existing.split('_')[0]] || 0) + 1;
+        return;
+      }
+      el.setAttribute('data-wfid', stableId(el, seen));
     });
     return candidates;
   }

@@ -16,12 +16,13 @@
       <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
       <ul class="nav-links">
         <li><a href="about-us.html">About Us</a></li>
-        <li><a href="capabilities.html">Capabilities</a></li>
         <li><a href="solutions.html" class="active">Solutions</a></li>
+        <li><a href="capabilities.html">Capabilities</a></li>
         <li><a href="projects.html">Projects</a></li>
+        <li><a href="careers.html">Career</a></li>
         <li><a href="contact-us.html">Contact Us</a></li>
       </ul>
-      <a href="contact-us.html" class="btn">Start a Project</a>
+      <a href="#" class="btn">Download e-Brochure</a>
       <label for="nav-toggle" class="nav-toggle-btn" aria-label="Toggle navigation menu"><span></span><span></span><span></span></label>
     </nav>
   </div>
@@ -30,18 +31,44 @@
 <!-- PAGE HERO -->
 <section class="page-hero">
   <div class="wrap">
-    <div class="eyebrow">Solutions — Turnkey EPC · Equipment · Consultancy</div>
-    <h1>One Partner, From Feasibility to Commissioning.</h1>
-    <div class="intro">
-      <p>Promac Engineering Industries Limited is an EPC major, active in the Cement, Power, Steel and Mineral Processing sectors — and has entered the Defence sector, manufacturing Industrial Gear Boxes and Import Substitutes. Established in the early seventies in Bengaluru, Promac operates a state-of-the-art integrated manufacturing facility (Heavy Fabrication / Machining) across 50,000 sq. mtrs., providing turnkey design, engineering and manufacturing solutions for Heavy Engineering Process Plants and Bulk Material Handling Systems.</p>
-      <a href="#" class="btn solid">Start a Project</a>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="ph page-hero-img">
-      <b class="img-label">Solutions Hero Image</b>
-      Eye-level photograph of a completed plant in operation — kiln line or coal handling system, engineers in frame for scale.
-      <span class="dim">2400 × 900</span>
+    <div class="hero-links">
+      <a href="#epc">
+        <div class="ph">
+          <b class="img-label">EPC Image</b>
+          Eye-level photograph of a preheater tower / kiln line under construction.
+          <span class="dim">1200 × 750</span>
+        </div>
+        <div class="box-body">
+          <span class="idx">01 — EPC</span>
+          <h4>Turnkey Projects</h4>
+          <div class="sub">Cement and Power</div>
+          <span class="go">→</span>
+        </div>
+      </a>
+      <a href="#equipment">
+        <div class="ph">
+          <b class="img-label">Equipment Image</b>
+          Large-format equipment on the Harohalli manufacturing floor.
+          <span class="dim">1200 × 750</span>
+        </div>
+        <div class="box-body">
+          <span class="idx">02 — Equipment Package</span>
+          <h4>Manufactured In-House, to Specification.</h4>
+          <span class="go">→</span>
+        </div>
+      </a>
+      <a href="#services">
+        <div class="ph">
+          <b class="img-label">Services Image</b>
+          Engineering design office — wide-format drawings and a plant model.
+          <span class="dim">1200 × 750</span>
+        </div>
+        <div class="box-body">
+          <span class="idx">03 — Services</span>
+          <h4>Services Package</h4>
+          <span class="go">→</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -67,7 +94,7 @@
 </section>
 
 <!-- TURNKEY EPC PROJECTS -->
-<section class="pad">
+<section class="pad" id="epc">
   <div class="wrap">
     <div class="section-head">
       <div><div class="eyebrow">Turnkey EPC Projects</div><h2>Single-Point Responsibility, Sector by Sector.</h2></div>
@@ -111,7 +138,7 @@
 </section>
 
 <!-- EQUIPMENT PACKAGES -->
-<section class="pad" style="background:var(--gray-100);">
+<section class="pad" style="background:var(--gray-100);" id="equipment">
   <div class="wrap">
     <div class="section-head">
       <div><div class="eyebrow">Equipment Packages</div><h2>Manufactured In-House, to Specification.</h2></div>
@@ -138,6 +165,33 @@
           <li>Apron Feeders · Paddle / Plough Feeders</li>
           <li>Bulk Material Feeders (BMF)</li>
           <li>ELL Cranes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PACKAGE — placed second-last, immediately before the map -->
+<section class="pad" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="eyebrow">Services</div><h2>Services Package.</h2></div>
+      <p>Design consultancy, feasibility studies and technical advisory — for owners and engineering teams who need Promac's expertise without a full EPC scope.</p>
+    </div>
+    <div class="split-row">
+      <div class="ph split-img">
+        <b class="img-label">Services Image</b>
+        Photograph of an engineering design office — wide-format drawings and a plant model on the table, natural window light.
+        <span class="dim">1400 × 1160</span>
+      </div>
+      <div class="split-copy">
+        <span class="tag">03 — Consultancy &amp; Services</span>
+        <h3>Engineering Consultancy &amp; Services</h3>
+        <p>Design consultancy, feasibility studies, technical advisory and documentation support — drawing on 54 years of engineering discipline across cement, power and heavy industry.</p>
+        <ul>
+          <li>Feasibility studies &amp; front-end engineering</li>
+          <li>Technical advisory for owners and procurement teams</li>
+          <li>Documentation packs for tenders and technical evaluation</li>
         </ul>
       </div>
     </div>
@@ -173,65 +227,18 @@
   </div>
 </section>
 
-<!-- INDIA PROJECTS -->
-<section class="dark-sec pad">
-  <div class="wrap">
-    <div class="section-head">
-      <div><div class="eyebrow">India Projects</div><h2>Built at Home, Proven Nationwide.</h2></div>
-      <p>Projects executed across India — populated from the Promac Project Track Record with site photography.</p>
-    </div>
-    <div class="card-grid cols-3" style="background:var(--line-dark);">
-      <div class="card" style="background:var(--gray-900);">
-        <span class="tag" style="color:#B8B8B8;">Material Handling · Uttar Pradesh · 2023</span>
-        <h4 style="color:var(--white);">NTPC Unchahar</h4>
-        <p style="color:var(--gray-300);">1600 TPH reversible Stacker-cum-Reclaimer, Wagon Tipplers and Side Arm Chargers.</p>
-        <div class="ph dark"><b class="img-label">Project Image</b>Site photograph<span class="dim">1200 × 900</span></div>
-      </div>
-      <div class="card" style="background:var(--gray-900);">
-        <span class="tag" style="color:#B8B8B8;">Cement · Panna, Madhya Pradesh</span>
-        <h4 style="color:var(--white);">JK Cement OLBC</h4>
-        <p style="color:var(--gray-300);">3.5 km Overland Belt Conveyor, 1950 TPH limestone transport.</p>
-        <div class="ph dark"><b class="img-label">Project Image</b>Site photograph<span class="dim">1200 × 900</span></div>
-      </div>
-      <div class="card" style="background:var(--gray-900);">
-        <span class="tag" style="color:#B8B8B8;">Sector · Location · Year</span>
-        <h4 style="color:var(--white);">Further India Projects</h4>
-        <p style="color:var(--gray-300);">Additional cards populated from the Project Track Record. [Content TBD.]</p>
-        <div class="ph dark"><b class="img-label">Project Image</b>Site photograph<span class="dim">1200 × 900</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta pad">
-  <div class="wrap">
-    <div class="cta-head"><h2>Let's Engineer What's Next.</h2></div>
-    <div class="cta-paths">
-      <div class="cta-path">
-        <span class="tag" style="color:#B8B8B8;">For Owners, Investors &amp; EPC Clients</span>
-        <h3>Start a Project</h3>
-        <p>Bring us a plant, a scope, or an early-stage feasibility question — we'll respond with the right engineering lead within one business day.</p>
-        <a href="#" class="btn on-dark">Start a Project</a>
-      </div>
-      <div class="cta-path">
-        <span class="tag" style="color:#B8B8B8;">For Procurement &amp; Engineering Consultants</span>
-        <h3>Request Technical Documentation</h3>
-        <p>Need specifications, certifications or capability documentation for a tender or technical evaluation? Request our documentation pack directly.</p>
-        <a href="#" class="btn on-dark">Request Documentation</a>
-      </div>
-    </div>
-    <div class="cta-contact">sales@promacindia.com · Plot No. 306–311, KIADB Industrial Area, Harohalli, Karnataka, India – 562112</div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div><div class="foot-logo">PROMAC</div><p>Engineering Industries Limited — turnkey EPC solutions for cement, power and heavy industry since 1972.</p></div>
-      <div class="foot-col"><h5>Company</h5><a href="about-us.html">About Us</a><a href="capabilities.html">Capabilities</a><a href="solutions.html">Solutions</a><a href="projects.html">Projects</a><a href="careers.html">Careers</a></div>
-      <div class="foot-col"><h5>Disciplines</h5><a href="#">Cement Plants</a><a href="#">EPC Projects</a><a href="#">Mineral Processing</a><a href="#">Material Handling</a></div>
-      <div class="foot-col"><h5>Governance</h5><a href="responsibility-governance.html">Responsibility &amp; Governance</a><a href="#">QHSE</a><a href="about-us.html">Board of Directors</a><a href="#">Statutory Compliances</a></div>
+      <div>
+        <div class="foot-logo">PROMAC</div>
+        <div class="foot-addr">
+          Plot No. 306–311, KIADB Industrial Area,<br>Harohalli, Karnataka, India – 562112
+          <a href="mailto:sales@promacindia.com">sales@promacindia.com</a>
+        </div>
+      </div>
+      <div class="foot-col"><h5>Company</h5><a href="about-us.html">About Us</a><a href="solutions.html">Solutions</a><a href="capabilities.html">Capabilities</a><a href="projects.html">Projects</a><a href="careers.html">Careers</a></div>
+      <div class="foot-col"><h5>About The Company</h5><a href="responsibility-governance.html">Responsibility &amp; Governance</a><a href="responsibility-governance.html">QHSE</a><a href="about-us.html">Board of Directors</a><a href="responsibility-governance.html">Statutory Compliances</a></div>
       <div class="foot-col"><h5>Connect</h5><a href="contact-us.html">Contact Us</a><a href="#">LinkedIn</a></div>
     </div>
     <div class="foot-bottom"><span>© 2026 Promac Engineering Industries Limited — All Rights Reserved</span><span>Privacy Policy · Terms of Use</span></div>
